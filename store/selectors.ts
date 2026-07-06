@@ -64,8 +64,10 @@ interface NightSignal {
 /**
  * Weekly outcome snapshots derived from occurrences + debriefs. Honest and
  * understated: counts and averages only, no scoring, no projections.
+ * Returns fresh objects — call from useMemo over stable slices, not from a
+ * zustand selector.
  */
-export function outcomeSnapshots(s: AppState): OutcomeSnapshot[] {
+export function outcomeSnapshots(s: Pick<AppState, 'nightmares' | 'debriefs'>): OutcomeSnapshot[] {
   const signals: NightSignal[] = [];
   for (const n of s.nightmares) {
     for (const o of n.occurrences) {

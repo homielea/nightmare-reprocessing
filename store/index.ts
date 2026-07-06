@@ -25,6 +25,7 @@ export interface AppState {
   nightmares: Nightmare[];
   rewrites: Rewrite[];
   debriefs: MorningDebrief[];
+  remindersOptIn: boolean; // gentle daytime nudges — opt-in, off by default
   hydrated: boolean;
 
   addNightmare: (input: Omit<Nightmare, 'id' | 'createdAt' | 'occurrences'>) => Nightmare;
@@ -35,6 +36,7 @@ export interface AppState {
   addRewrite: (input: Omit<Rewrite, 'id' | 'createdAt' | 'rehearsals'>) => Rewrite;
   logRehearsal: (rewriteId: string, r: Omit<Rehearsal, 'id' | 'rewriteId'>) => void;
   addDebrief: (input: Omit<MorningDebrief, 'id'>) => void;
+  setRemindersOptIn: (on: boolean) => void;
   setHydrated: () => void;
 }
 
@@ -44,13 +46,16 @@ export const useAppStore = create<AppState>()(
       nightmares: [],
       rewrites: [],
       debriefs: [],
+      remindersOptIn: false,
       hydrated: false,
 
       addNightmare: (input) => {
+        const id = newId();
         const nightmare: Nightmare = {
           ...input,
-          id: newId(),
+          id,
           createdAt: nowISO(),
+          cues: input.cues.map((c) => ({ ...c, nightmareId: id })),
           occurrences: [],
         };
         set((s) => ({ nightmares: [...s.nightmares, nightmare] }));
@@ -95,15 +100,18 @@ export const useAppStore = create<AppState>()(
       addDebrief: (input) =>
         set((s) => ({ debriefs: [...s.debriefs, { ...input, id: newId() }] })),
 
+      setRemindersOptIn: (on) => set({ remindersOptIn: on }),
+
       setHydrated: () => set({ hydrated: true }),
     }),
     {
       name: 'nightmare-reprocessing-v1',
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: ({ nightmares, rewrites, debriefs }) => ({
+      partialize: ({ nightmares, rewrites, debriefs, remindersOptIn }) => ({
         nightmares,
         rewrites,
         debriefs,
+        remindersOptIn,
       }),
       onRehydrateStorage: () => (state) => {
         state?.setHydrated();
