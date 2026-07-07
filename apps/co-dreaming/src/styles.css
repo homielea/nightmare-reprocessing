@@ -1,0 +1,123 @@
+/* Overlap: violet accent over the shared dark theme; person colors match the
+   chart series (slot 1 blue = you, slot 2 aqua = them). */
+:root {
+  --accent: #9085e9;
+  --accent-soft: rgba(144, 133, 233, 0.16);
+  --person-a: #3987e5;
+  --person-b: #199e70;
+}
+
+button.primary {
+  color: #0d0d0d;
+}
+
+.dream {
+  border-left: 3px solid var(--border);
+}
+
+.dream.person-a {
+  border-left-color: var(--person-a);
+}
+
+.dream.person-b {
+  border-left-color: var(--person-b);
+}
+
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.byline .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.a {
+  background: var(--person-a);
+}
+
+.dot.b {
+  background: var(--person-b);
+}
+
+.overlap-symbol {
+  font-size: 1.05rem;
+  font-weight: 650;
+  margin-bottom: 2px;
+}
+
+.excerpt {
+  font-size: 0.85rem;
+  color: var(--ink-2);
+  border-left: 2px solid var(--grid);
+  padding-left: 10px;
+  margin: 8px 0;
+}
+
+.excerpt .who {
+  color: var(--muted);
+  font-size: 0.75rem;
+  display: block;
+}
+
+.prompt {
+  background: var(--accent-soft);
+  border: 1px solid rgba(144, 133, 233, 0.35);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  margin-top: 10px;
+}
+
+.code-box {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.72rem;
+  word-break: break-all;
+  max-height: 90px;
+  overflow-y: auto;
+  color: var(--ink-2);
+}
+
+.person-toggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.person-toggle button {
+  flex: 1;
+}
+
+.person-toggle button.on-a {
+  border-color: var(--person-a);
+  background: rgba(57, 135, 229, 0.14);
+}
+
+.person-toggle button.on-b {
+  border-color: var(--person-b);
+  background: rgba(25, 158, 112, 0.14);
+}
+
+input[type='date'] {
+  width: 100%;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 0.95rem;
+  color-scheme: dark;
+}

@@ -1,6 +1,8 @@
-export function SafetyStrip() {
+import { SafetyStrip } from '@fable/ui'
+
+export function AppSafetyStrip() {
   return (
-    <footer className="safety">
+    <SafetyStrip>
       <p>
         This is a self-guided practice based on Image Rehearsal Therapy. It is not therapy and
         does not treat PTSD or any condition. If your nightmares follow trauma, it works best
@@ -14,6 +16,6 @@ export function SafetyStrip() {
         </a>
         .
       </p>
-    </footer>
+    </SafetyStrip>
   )
 }

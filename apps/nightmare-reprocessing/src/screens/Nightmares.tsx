@@ -2,7 +2,8 @@ import { useState } from 'react'
 import type { Intensity, Nightmare, Store } from '../types'
 import { INTENSITY_LABELS } from '../types'
 import { uid } from '../store'
-import { IntensityScale, TagInput } from '../components/ui'
+import { TagInput } from '@fable/ui'
+import { IntensityScale } from '../components/IntensityScale'
 
 const THEME_SUGGESTIONS = ['being chased', 'losing someone', 'trapped', 'falling', 'intruder', 'drowning', 'back there again']
 

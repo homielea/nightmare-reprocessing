@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import type { Debrief, Intensity, Store } from '../types'
 import { uid, todayKey } from '../store'
-import { IntensityScale, YesNo } from '../components/ui'
+import { YesNo } from '@fable/ui'
+import { IntensityScale } from '../components/IntensityScale'
 
 export function MorningScreen(props: { store: Store; update: (u: (s: Store) => Store) => void }) {
   const { store, update } = props
