@@ -1,0 +1,42 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - name: Install (workspaces)
+        run: npm ci || npm install
+      - name: Typecheck + build every app
+        run: npm run build
+      - name: Invariant reminder
+        run: |
+          echo "== Protected invariants (reviewers, enforce these) =="
+          for f in apps/*/.pipeline/INVARIANT.txt; do
+            [ -f "$f" ] || continue
+            app="$(basename "$(dirname "$(dirname "$f")")")"
+            echo "--- $app ---"
+            cat "$f"
+          done
+      - name: Invariant guards (data-driven, per app)
+        run: |
+          fail=0
+          for patt in apps/*/.pipeline/banned-patterns.txt; do
+            [ -f "$patt" ] || continue
+            appdir="$(dirname "$(dirname "$patt")")"
+            app="$(basename "$appdir")"
+            while IFS= read -r rx; do
+              case "$rx" in ''|\#*) continue;; esac
+              if grep -rniE "$rx" --include="*.ts" --include="*.tsx" "$appdir/src" packages 2>/dev/null; then
+                echo "::error::[$app] Banned pattern matched: /$rx/  (violates the protected invariant — see $appdir/.pipeline/INVARIANT.txt)"; fail=1
+              fi
+            done < "$patt"
+          done
+          [ "$fail" = 0 ] && echo "OK: no banned patterns found."
+          exit $fail
