@@ -1,43 +1,39 @@
-# Facing — nightmare reprocessing
+# Fable 5 micro apps
 
-A practice app for people with **recurring nightmares**, built around
-[Image Rehearsal Therapy](https://en.wikipedia.org/wiki/Imagery_rehearsal_therapy) (IRT):
-awake and safe, you rewrite how the nightmare ends, rehearse the new version daily, and
-carry **one pre-loaded brave move** into the dream — then log each morning whether the
-dream shifted and whether you took it.
+A fleet of small, local-first web apps built from the Fable 5 concept specs. Each app is a
+standalone React + TypeScript + Vite build; everything a user enters stays in their browser's
+`localStorage` — no accounts, no servers.
 
-Not a lucid-dreaming toy. A painkiller: the outcome that matters is nightmare
-frequency and intensity going down, and the app measures exactly that.
+## Apps
 
-## The five screens
+| App | Working title | One-liner |
+|---|---|---|
+| [`apps/nightmare-reprocessing`](apps/nightmare-reprocessing) | **Facing** | Image Rehearsal Therapy for recurring nightmares: rewrite the ending awake, rehearse it, carry one brave move into the dream, and watch frequency/intensity fall. |
+| [`apps/co-dreaming`](apps/co-dreaming) | **Overlap** | A private dream journal for two that surfaces the eerie overlaps — shared symbols, moods, and timing — and turns them into conversation. |
 
-| Screen | What it does |
+## Shared packages
+
+| Package | What it holds |
 |---|---|
-| **Nightmares** | Capture the recurring nightmare, tag its themes and its *tells* (the cues that reappear every night), track patterns. |
-| **Rewrite** | The IRT core: rewrite the ending from the point it turns bad, choose one brave move ("turn and ask it what it wants"), and run a guided 90-second daily rehearsal. |
-| **Train** | Daytime lucidity training: reality checks tied to the nightmare's own cues, plus a pre-sleep intention ritual. |
-| **Morning** | Debrief: did it come, how hard, did it shift, were you lucid, did you face it. One tap-through per morning. |
-| **Progress** | Weekly nightmare frequency and intensity trends, quiet-night and faced-it counts. |
-
-## Safety posture
-
-- Positioned as a self-help practice, **not** treatment; makes no clinical claims.
-- Crisis resources (988, findahelpline.com) are visible on every screen.
-- Copy avoids re-exposure: capture asks for "the outline", and the rewrite starts
-  *before* the worst part.
-
-## Stack
-
-- React 18 + TypeScript + Vite
-- Local-first: everything lives in `localStorage` — no accounts, no server, nothing
-  leaves the device
-- No runtime dependencies beyond React; charts are hand-rolled inline SVG
+| `packages/ui` | The design system: dark calm theme (`styles.css`), `AppShell` (screen + bottom tab nav), `Scale`, `YesNo`, `TagInput`, `SafetyStrip`. |
+| `packages/store` | `createLocalStore` (versioned localStorage hook factory), `uid`, `todayKey`. |
+| `packages/charts` | Hand-rolled SVG charts on a CVD-validated palette: `BarChart`, `LineChart`, `GroupedBarChart`, all with hover tooltips. |
 
 ## Develop
 
 ```bash
-npm install
-npm run dev      # dev server
-npm run build    # typecheck + production build
-npm run preview  # serve the build
+npm install                 # once, at the root — installs every workspace
+npm run build               # typecheck + build every app
+npm run dev:nightmares      # dev server for Facing
+npm run dev:co-dreaming     # dev server for Overlap
 ```
+
+Each app builds to its own `apps/<name>/dist` and can be deployed as an independent static
+site (they're designed to live at sibling paths or separate subdomains).
+
+## Adding the next micro app
+
+1. Copy an existing app folder under `apps/` (package.json, tsconfig, vite config, `index.html`).
+2. Keep `@fable/ui`, `@fable/store`, `@fable/charts` as dependencies; override theme accents in
+   the app's own `styles.css`.
+3. Screens go in `src/screens/`, domain logic in `src/lib/`, types in `src/types.ts`.

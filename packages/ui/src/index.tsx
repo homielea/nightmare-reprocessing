@@ -1,14 +1,20 @@
-import type { Intensity } from '../types'
-import { INTENSITY_LABELS } from '../types'
+import type { ReactNode } from 'react'
 
-export function IntensityScale(props: {
-  value: Intensity | null
-  onChange: (v: Intensity) => void
+/** A 1..max rating scale rendered as a button row. */
+export function Scale(props: {
+  value: number | null
+  onChange: (v: number) => void
+  max?: number
+  ariaLabel: string
+  /** Hint line under the scale: label for the current value, or idle copy. */
+  describe: (value: number | null) => string
 }) {
+  const max = props.max ?? 5
+  const values = Array.from({ length: max }, (_, i) => i + 1)
   return (
     <div>
-      <div className="scale" role="radiogroup" aria-label="Intensity, 1 to 5">
-        {([1, 2, 3, 4, 5] as Intensity[]).map((n) => (
+      <div className="scale" role="radiogroup" aria-label={props.ariaLabel}>
+        {values.map((n) => (
           <button
             key={n}
             type="button"
@@ -21,9 +27,7 @@ export function IntensityScale(props: {
           </button>
         ))}
       </div>
-      <div className="hint">
-        {props.value ? INTENSITY_LABELS[props.value] : '1 — unsettling · 5 — overwhelming'}
-      </div>
+      <div className="hint">{props.describe(props.value)}</div>
     </div>
   )
 }
@@ -111,5 +115,41 @@ export function TagInput(props: {
       )}
       {props.hint && <div className="hint">{props.hint}</div>}
     </div>
+  )
+}
+
+/** Per-app footer for disclaimers, privacy notes, or crisis resources. */
+export function SafetyStrip({ children }: { children: ReactNode }) {
+  return <footer className="safety">{children}</footer>
+}
+
+export type TabDef<T extends string> = { id: T; label: string; glyph: string }
+
+/** Screen container + fixed bottom tab navigation shared by every micro app. */
+export function AppShell<T extends string>(props: {
+  tabs: TabDef<T>[]
+  tab: T
+  onTab: (t: T) => void
+  children: ReactNode
+}) {
+  return (
+    <>
+      <main>{props.children}</main>
+      <nav className="tabs" aria-label="Main">
+        {props.tabs.map((t) => (
+          <button
+            key={t.id}
+            className={props.tab === t.id ? 'on' : ''}
+            aria-current={props.tab === t.id ? 'page' : undefined}
+            onClick={() => props.onTab(t.id)}
+          >
+            <span className="glyph" aria-hidden>
+              {t.glyph}
+            </span>
+            {t.label}
+          </button>
+        ))}
+      </nav>
+    </>
   )
 }
